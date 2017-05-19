@@ -66,6 +66,8 @@ Simply install this app on your search head/s and restart Splunk.
 
 ### Configuration
 
+By default the app will summary index changes to the watchlist in the 'summary' index with the sourcetype 'stash'. This can be changed by going to the 'Apps' menu -> Click 'Set up' next to 'TA-UserWatchlist' (right-hand side).
 
 ## Usage
 
+The 

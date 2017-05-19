@@ -20,6 +20,7 @@ This app provides a standalone user watchlist. It can be used to enrich other lo
 ### USAGE
 
 - Integration with identities and other lookups
+- Recovering a user_watchlist
 
 ---
 
@@ -101,3 +102,13 @@ Here's an example of how the user_watchlist can be used to enrich another lookup
     | lookup user_watchlist _key AS identity OUTPUT end AS watchlist_end
     | eval watchlist=if(isnotnull(watchlist_end),if(watchlist_end>now(),"true",null()),null())
     | fields - watchlist_end
+
+### Recovering a user_watchlist
+
+If the user_watchlist lookup needs to be rebuilt (after moving to SHC; mongodb corruption; human-error, etc), the following command can be used to rebuilt its contents from the summary index:
+
+    index=`user_watchlist_index` source="user_watchlist" sourcetype=`user_watchlist_sourcetype`
+    | dedup user | table user creator editor created updated start end reference reason comment
+    | rename user AS _key | outputlookup user_watchlist
+
+N.B. Be sure to select a time period for the search back far enough that all the entries you need will be captured - if in doubt "All Time" is fine due to the indexed fields used in the base search.

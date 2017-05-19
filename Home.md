@@ -80,6 +80,8 @@ The watchlist has a list of 'reasons' why a user is placed on the watchlist. The
 
 ## Usage
 
+The "User Watchlist Editor" dashboard (available from the 'Dashboards' tab in most apps) provides instructions on usage. N.B. The 'reference' field is intended to be used for ticket numbers from third-party systems such as: an incident identifier, task number, etc.
+
 ### Integration with Identities and other lookups
 
 Here's an example of how the user_watchlist can be used to enrich another lookup (an Enterprise Security identity source in this case):

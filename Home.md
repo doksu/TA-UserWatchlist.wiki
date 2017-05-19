@@ -2,6 +2,8 @@
 
 User Watchlist App for Splunk
 
+This app provides a standalone user watchlist. It can be used to enrich other lookups, such as identities in Enterprise Security. The front-end for the app is the "User Watchlist Editor" dashboard, which is written _entirely_ in standard SimpleXML and SPL. For this reason, the SPL it uses to implement the add/update/delete actions all in one search is utterly epic. This demonstrates the sheer power of the built-in capabilities that core Splunk provides, but if anyone in the community would like to improve it using JS please be my guest.
+
 ---
 
 ### OVERVIEW
@@ -66,8 +68,15 @@ Simply install this app on your search head/s and restart Splunk.
 
 ### Configuration
 
+No configuration is strictly-speaking necessary, however there are customisations below that may be desirable.
+
+#### Summary Indexing
+
 By default the app will summary index changes to the watchlist in the 'summary' index with the sourcetype 'stash'. This can be changed by going to the 'Apps' menu -> Click 'Set up' next to 'TA-UserWatchlist' (right-hand side).
+
+#### Reasons
+
+The watchlist has a list of 'reasons' why a user is placed on the watchlist. The default list is based upon NIST/FIRST incident taxonomies (merged and adapted to suit a user watchlist, rather than incident categorisation). These 'reasons' can be changed to suit your needs by modifying: TA-UserWatchlist/lookups/user_watchlist_reasons.csv
 
 ## Usage
 
-The 

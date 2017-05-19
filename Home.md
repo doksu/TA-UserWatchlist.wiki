@@ -2,7 +2,7 @@
 
 User Watchlist App for Splunk
 
-This app provides a standalone user watchlist. It can be used to enrich other lookups, such as identities in Enterprise Security. The front-end for the app is the "User Watchlist Editor" dashboard, which is written _entirely_ in standard SimpleXML and SPL. For this reason, the SPL it uses to implement the add/update/delete actions all in one search is utterly epic. This demonstrates the sheer power of the built-in capabilities that core Splunk provides, but if anyone in the community would like to improve it using JS please be my guest.
+This app provides a standalone user watchlist. It can be used to enrich other lookups, such as identities in Enterprise Security. The front-end for the app is the "User Watchlist Editor" dashboard, which is written _entirely_ in standard SimpleXML and SPL. For this reason, the SPL it uses to implement the add/update/delete actions all in one search is utterly epic. This demonstrates the sheer power of the built-in capabilities that core Splunk provides, but if anyone in the community would like to improve it using JS, please be my guest.
 
 ---
 
@@ -79,4 +79,13 @@ By default the app will summary index changes to the watchlist in the 'summary' 
 The watchlist has a list of 'reasons' why a user is placed on the watchlist. The default list is based upon NIST/FIRST incident taxonomies (merged and adapted to suit a user watchlist, rather than incident categorisation). These 'reasons' can be changed to suit your needs by modifying: TA-UserWatchlist/lookups/user_watchlist_reasons.csv
 
 ## Usage
+
+### Integration with Identities and other lookups
+
+Here's an example of how the user_watchlist can be used to enrich another lookup (an Enterprise Security identity source in this case):
+
+    ...
+    | lookup user_watchlist _key AS identity OUTPUT end AS watchlist_end
+    | eval watchlist=if(isnotnull(watchlist_end),if(watchlist_end>now(),"true",null()),null())
+    | fields - watchlist_end
 

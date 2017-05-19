@@ -19,6 +19,8 @@ This app provides a standalone user watchlist. It can be used to enrich other lo
 
 ### USAGE
 
+- Integration with identities and other lookups
+
 ---
 
 ### OVERVIEW
@@ -80,9 +82,14 @@ The watchlist has a list of 'reasons' why a user is placed on the watchlist. The
 
 ## Usage
 
-The "User Watchlist Editor" dashboard (available from the 'Dashboards' tab in most apps) provides instructions on usage. N.B. The 'reference' field is intended to be used for ticket numbers from third-party systems such as: an incident identifier, task number, etc.
+The "User Watchlist Editor" dashboard (available from the 'Dashboards' tab in most apps) provides instructions on usage.
 
-### Integration with Identities and other lookups
+Some notes on design with respect to usage:
+
+- The 'reference' field is intended to be used for ticket numbers from third-party systems such as: an incident identifier, task number, etc.
+- The intention of providing a 'delete' action is to make it easy to remove entries added in error. The 'delete' action can be used to remove old entries, but the app author recommends retaining them in the watchlist and setting the 'end' time of entries to reflect their current status.
+
+### Integration with identities and other lookups
 
 Here's an example of how the user_watchlist can be used to enrich another lookup (an Enterprise Security identity source in this case):
 

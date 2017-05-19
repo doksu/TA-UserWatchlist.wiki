@@ -72,7 +72,7 @@ No configuration is strictly-speaking necessary, however there are customisation
 
 #### Summary Indexing
 
-By default the app will summary index changes to the watchlist in the 'summary' index with the sourcetype 'stash'. This can be changed by going to the 'Apps' menu -> Click 'Set up' next to 'TA-UserWatchlist' (right-hand side).
+By default the app will summary index changes to the watchlist in the 'summary' index with the sourcetype 'stash'. This can be changed by going to the 'Apps' menu -> 'Set up' (next to 'TA-UserWatchlist' - on the right-hand side).
 
 #### Reasons
 

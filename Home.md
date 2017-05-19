@@ -74,11 +74,15 @@ No configuration is strictly-speaking necessary, however there are customisation
 
 #### Summary Indexing
 
-By default the app will summary index changes to the watchlist in the 'summary' index with the sourcetype 'stash'. This can be changed by going to the 'Apps' menu -> 'Set up' (next to 'TA-UserWatchlist' - on the right-hand side).
+By default the app will summary index changes to the watchlist in the 'summary' index with the sourcetype 'stash'. This can be changed by going to the 'App' menu -> 'Manage Apps' -> 'Set up' (next to 'TA-UserWatchlist' - on the right-hand side).
 
 #### Reasons
 
 The watchlist has a list of 'reasons' why a user is placed on the watchlist. The default list is based upon NIST/FIRST incident taxonomies (merged and adapted to suit a user watchlist, rather than incident categorisation). These 'reasons' can be changed to suit your needs by modifying: TA-UserWatchlist/lookups/user_watchlist_reasons.csv
+
+#### Add User Watchlist Editor to Enterprise Security menu
+
+To add the "User Watchlist Editor" dashboard to the Enterprise Security menu, click 'Configure' -> 'General' -> 'Navigation', then drag "User Watchlist Editor" from the 'Unused Reports' list on the left-hand side to the location desired in the menu.
 
 ## Usage
 
@@ -97,4 +101,3 @@ Here's an example of how the user_watchlist can be used to enrich another lookup
     | lookup user_watchlist _key AS identity OUTPUT end AS watchlist_end
     | eval watchlist=if(isnotnull(watchlist_end),if(watchlist_end>now(),"true",null()),null())
     | fields - watchlist_end
-
